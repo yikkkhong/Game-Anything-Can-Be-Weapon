@@ -12,7 +12,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2c67b24f6b251419a1a757584718e6, type: 3}
   m_Name: Wood Sword
   m_EditorClassIdentifier: 
-  name: Wood Sword
+  displayName: Wood Sword
   icon: {fileID: 21300000, guid: ddba6bf5f20edf74fab762caaa301001, type: 3}
   isDefaultItem: 0
-  damageModifier: 10
+  isWeapon: 1
+  damage: 20
+  attackCooldown: 0.5
+  attackRadius: 2.5
+  attackAnimationBool: isAttacking
+  attackAnimationTime: 0.45
+  skill1:
+    displayName: "\u51B2\u523A"
+    icon: {fileID: 21300000, guid: 77bf370eb97f79740b6ada07d05551fd, type: 3}
+    effect: 2
+    cooldown: 1.2
+    value: 10
+    radius: 3
+    duration: 0.2
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: 
+    animationBool: isDashing
+  skill2:
+    displayName: "\u5251\u6C14\u65A9"
+    icon: {fileID: 21300000, guid: a2813c2f8a64218468748b5bcea91ec6, type: 3}
+    effect: 3
+    cooldown: 10
+    value: 35
+    radius: 4
+    duration: 0
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: isWS_Q
+    animationBool: 

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,18 +11,29 @@ public class Stat
 
     public int GetValue()
     {
-        return baseValue;
+        int value = baseValue;
+
+        for (int i = 0; i < modifiers.Count; i++)
+        {
+            value += modifiers[i];
+        }
+
+        return value;
     }
 
     public void AddModifier(int modifier)
     {
         if (modifier != 0)
+        {
             modifiers.Add(modifier);
+        }
     }
 
     public void RemoveModifier(int modifier)
     {
         if (modifier != 0)
-            modifiers.RemoveAt(modifier);
+        {
+            modifiers.Remove(modifier);
+        }
     }
 }

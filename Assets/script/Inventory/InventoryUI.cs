@@ -1,56 +1,53 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 背包 UI：监听 Inventory 的变化，刷新所有格子。
+/// </summary>
 public class InventoryUI : MonoBehaviour
 {
-    #region Singleton
-
     public static InventoryUI instance;
 
-    void Awake()
+    public Transform itemsParent;
+
+    private Inventory inventory;
+    private InventorySlot[] slots;
+
+    private void Awake()
     {
         instance = this;
     }
-    #endregion
 
-
-    public Transform itemsParent;
-    //public GameObject inventoryUI;
-
-    Inventory inventory;
-
-    InventorySlot[] slots;
-
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         inventory = Inventory.instance;
-        inventory.onItemChangedCallBack += UpdateUI;
 
-        slots = itemsParent.GetComponentsInChildren<InventorySlot>();
+        if (inventory != null)
+        {
+            inventory.onItemChangedCallBack += UpdateUI;
+        }
 
+        slots = itemsParent != null ? itemsParent.GetComponentsInChildren<InventorySlot>(true) : new InventorySlot[0];
         UpdateUI();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        //if (Input.GetButtonDown("Inventory"))
-        if(Input.GetKeyDown(KeyCode.E))
+        if (inventory != null)
         {
-            //inventoryUI.SetActive(!inventoryUI.activeSelf);
-            UpdateUI();
+            inventory.onItemChangedCallBack -= UpdateUI;
         }
     }
 
     public void UpdateUI()
     {
-        Debug.Log("Updating UI");
+        if (inventory == null || slots == null)
+        {
+            return;
+        }
 
         for (int i = 0; i < slots.Length; i++)
         {
-            if (i < inventory.items.Count)
+            if (i < inventory.items.Count && inventory.items[i] != null)
             {
                 slots[i].AddItem(inventory.items[i]);
             }

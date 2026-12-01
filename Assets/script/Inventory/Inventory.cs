@@ -1,95 +1,75 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 玩家的物品列表。UI、装备、拾取都只通过这里读写。
+/// </summary>
 public class Inventory : MonoBehaviour
 {
-    #region Singleton
-
-    public delegate void OnItemChanged();
-    public OnItemChanged onItemChangedCallBack;
-
-    public Dictionary<Item, int> itemDictionary = new Dictionary<Item, int>();
-
-    public int space = 20;
-
     public static Inventory instance;
 
-    void Awake()
+    public delegate void OnItemChanged();
+    public event OnItemChanged onItemChangedCallBack;
+
+    public List<Item> items = new List<Item>();
+    public int space = 9;
+
+    private void Awake()
     {
-        if (instance != null)
+        if (instance != null && instance != this)
         {
-            Debug.LogWarning("More than 1 instance of inventory found");
+            Debug.LogWarning("场景里有多个 Inventory，已忽略重复的那个。");
             return;
         }
 
         instance = this;
     }
 
-    #endregion 
-
-    public List<Item> items = new List<Item>();
-
     public bool Add(Item item)
     {
-        if (!item.isDefaultItem)
+        if (item == null)
         {
-            if (items.Count >= space)
-            {
-                Debug.Log("Dont have enough room");
-                return false;
-            }
-            items.Add(item);
-
-            if (onItemChangedCallBack != null)
-                onItemChangedCallBack.Invoke();
+            return false;
         }
 
-        if (item != null)
+        if (item.isDefaultItem)
         {
-            if (itemDictionary.ContainsKey(item))
-            {
-                itemDictionary[item]++;
-            }
-            else
-            {
-                itemDictionary.Add(item, 1);
-            }
+            return true;
         }
 
+        if (items.Count >= space)
+        {
+            Debug.Log("背包已满");
+            return false;
+        }
+
+        items.Add(item);
+        NotifyChanged();
         return true;
     }
 
-    public void Remove(Item item)
+    public bool Remove(Item item)
     {
-        items.Remove(item);
-
-        if (onItemChangedCallBack != null)
-            onItemChangedCallBack.Invoke();
-
-        if (item != null)
+        if (items.Remove(item))
         {
-            if (itemDictionary.ContainsKey(item))
-            {
-                itemDictionary[item]--;
-
-                if (itemDictionary[item] <= 0)
-                {
-                    itemDictionary.Remove(item);
-                }
-            }
+            NotifyChanged();
+            return true;
         }
+
+        return false;
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public bool Contains(Item item)
     {
-
+        return item != null && items.Contains(item);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void NotifyChanged()
     {
-
+        if (onItemChangedCallBack != null)
+        {
+            onItemChangedCallBack.Invoke();
+        }
     }
 }

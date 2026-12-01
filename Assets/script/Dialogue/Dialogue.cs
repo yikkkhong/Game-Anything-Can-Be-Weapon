@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Reflection;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
+/// <summary>
+/// 对话 UI 与逐字显示。
+/// </summary>
 public class Dialogue : MonoBehaviour
 {
     public static Dialogue instance;
-
-    void Awake()
-    {
-        instance = this;
-    }
 
     [Header("Dialogue")]
     public TextMeshProUGUI textComponent;
@@ -25,18 +19,26 @@ public class Dialogue : MonoBehaviour
 
     public int index;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
+    {
+        instance = this;
+    }
+
+    private void Start()
     {
         gameObject.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if (lines == null || lines.Length == 0)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(nextDialogueKey))
         {
-            if(textComponent.text == lines[index])
+            if (textComponent.text == lines[index])
             {
                 NextLine();
             }
@@ -47,35 +49,35 @@ public class Dialogue : MonoBehaviour
             }
         }
 
-        if(DialogueTalk.instance.gameObject.name == "oldman Sitting Idle")
+        if (DialogueTalk.instance != null && DialogueTalk.instance.gameObject.name == "oldman Sitting Idle")
         {
-            if (index == 3)
+            if (index == 3 && DialogueTalk.instance.weakBoss != null && !DialogueTalk.instance.weakBoss.activeSelf)
             {
-
-                Debug.Log("index is 3");
                 DialogueTalk.instance.weakBoss.SetActive(true);
-                //player.transform.rotation = Quaternion.Euler(0, 90, 0);
-                Vector3 directionToEnemy = DialogueTalk.instance.weakBoss.transform.position - DialogueTalk.instance.weakBoss.transform.position;
-                Quaternion rotationToEnemy = Quaternion.LookRotation(directionToEnemy);
-                DialogueTalk.instance.weakBoss.transform.rotation = rotationToEnemy;
-            }
-            else
-            {
-                Debug.Log("index is not 3");
+                Vector3 directionToEnemy = DialogueTalk.instance.weakBoss.transform.position - transform.position;
+
+                if (directionToEnemy.sqrMagnitude > 0.001f)
+                {
+                    DialogueTalk.instance.weakBoss.transform.rotation = Quaternion.LookRotation(directionToEnemy);
+                }
             }
         }
     }
 
     public void StartDialogue()
     {
-        //textComponent.text = string.Empty;
+        if (lines == null || lines.Length == 0)
+        {
+            return;
+        }
+
         index = 0;
+        textComponent.text = string.Empty;
         StartCoroutine(TypeLine());
     }
 
-    IEnumerator TypeLine()
+    private IEnumerator TypeLine()
     {
-        //type each character one by one
         foreach (char c in lines[index].ToCharArray())
         {
             textComponent.text += c;
@@ -83,7 +85,7 @@ public class Dialogue : MonoBehaviour
         }
     }
 
-    void NextLine()
+    private void NextLine()
     {
         if (index < lines.Length - 1)
         {

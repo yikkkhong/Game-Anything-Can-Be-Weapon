@@ -1,7 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 旧的第一人称场景交互脚本（当前主场景未使用）。
+/// </summary>
 public class PlayerFirstPerson : MonoBehaviour
 {
     public Transform cam;
@@ -15,96 +16,69 @@ public class PlayerFirstPerson : MonoBehaviour
     public Transform groundCheck;
     public float groundDistance;
     public LayerMask groundMask;
-    bool isGrounded;
 
-    Vector3 velocity;
-
-    [Header("Item")]
     public Item crowbar;
     public Item flashlight;
     public Canvas winCanvas;
-    // Start is called before the first frame update
-    void Start()
+
+    private Vector3 velocity;
+    private bool isGrounded;
+
+    private void Start()
     {
-        winCanvas.gameObject.SetActive(false);
+        if (winCanvas != null)
+        {
+            winCanvas.gameObject.SetActive(false);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if(Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0))
         {
             StartInteract();
         }
-
-/*        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
-
-        if (isGrounded && velocity.y < 0)
-        {
-            velocity.y = -2f;
-        }
-
-        float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
-
-        Vector3 move = transform.right * x + transform.forward * z;
-
-        controller.Move(move * speed * Time.deltaTime);
-
-        velocity.y += gravity * Time.deltaTime;
-        controller.Move(velocity * Time.deltaTime);
-
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
-        {
-            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        }*/
     }
 
-    void StartInteract()
+    private void StartInteract()
     {
         RaycastHit hit;
-        if (Physics.Raycast(cam.position, cam.forward, out hit, whatIsInteractable))
+        if (!Physics.Raycast(cam.position, cam.forward, out hit, 10f, whatIsInteractable))
         {
-            string objectName = hit.collider.gameObject.name;
+            return;
+        }
 
-            switch (objectName)
-            {
-                case "CrowbarV2":
-                    //paperTablet.enabled = true;
-                    //exitButton.enabled = true;
-                    Debug.Log("Picking up crowbar");
+        string objectName = hit.collider.gameObject.name;
+
+        switch (objectName)
+        {
+            case "CrowbarV2":
+                if (Inventory.instance != null && crowbar != null)
+                {
                     Inventory.instance.Add(crowbar);
-                    Destroy(hit.collider.gameObject);
-                    //Cursor.lockState = CursorLockMode.None;
-                    break;
+                }
+                Destroy(hit.collider.gameObject);
+                break;
 
-                case "flashlight":
+            case "flashlight":
+                if (Inventory.instance != null && flashlight != null)
+                {
                     Inventory.instance.Add(flashlight);
-                    Destroy(hit.collider.gameObject);
-                    break;
+                }
+                Destroy(hit.collider.gameObject);
+                break;
 
-                case "Cube left":
-                    //if player holding crowbar then can proceed next step. use bool?
-                    if (ItemManager.Instance.isCrowBar == true)
+            case "Cube left":
+                if (Inventory.instance != null && Inventory.instance.Contains(crowbar))
+                {
+                    if (winCanvas != null)
                     {
-                        if (Timer.Instance.isNumber[0])
-                        {
-                            Debug.Log("You died cause the car is moving");
-                        }
-                        else if (Timer.Instance.isNumber[1])
-                        {
-                            Debug.Log("you have been saught again");
-                        }
-
-
-                        winCanvas.gameObject.SetActive (true);
-                        Cursor.lockState = CursorLockMode.None;
+                        winCanvas.gameObject.SetActive(true);
                     }
-                    break;
 
-                    //case "recipe-cake":
-
-            }
+                    Cursor.lockState = CursorLockMode.None;
+                }
+                break;
         }
     }
 }

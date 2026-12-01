@@ -12,7 +12,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2c67b24f6b251419a1a757584718e6, type: 3}
   m_Name: Ganyu
   m_EditorClassIdentifier: 
-  name: Ganyu
+  displayName: Ganyu
   icon: {fileID: 21300000, guid: 0e9e5660e85fac84e9e3354d05bc24e8, type: 3}
   isDefaultItem: 0
-  damageModifier: 50
+  isWeapon: 1
+  damage: 30
+  attackCooldown: 0.8
+  attackRadius: 3
+  attackAnimationBool: isAttacking
+  attackAnimationTime: 0.5
+  skill1:
+    displayName: "\u51B0\u5C01\u9886\u57DF"
+    icon: {fileID: 21300000, guid: 9ba7bf75ecd8d9e4da8099d41acc7de7, type: 3}
+    effect: 4
+    cooldown: 10
+    value: 0
+    radius: 12
+    duration: 5
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 6511040065895954775, guid: 58006d82b44433f499534df2630f1b06, type: 3}
+    animationTrigger: 
+    animationBool: 
+  skill2:
+    displayName: "\u66B4\u98CE\u96EA"
+    icon: {fileID: 21300000, guid: a57cb653dde2c314083792d8b5488369, type: 3}
+    effect: 5
+    cooldown: 30
+    value: 10
+    radius: 12
+    duration: 8
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 1086480524216697081, guid: 487b6af549d483a41be5e6a951ee0752, type: 3}
+    animationTrigger: 
+    animationBool: 

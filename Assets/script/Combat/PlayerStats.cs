@@ -1,39 +1,47 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// 玩家血量与低血量 UI。
+/// </summary>
 public class PlayerStats : CharacterStats
 {
     public HealthBar healthBar;
     public Image lowHealthShow;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        healthBar.SetMaxHealth(maxHealth);
-        lowHealthShow.gameObject.SetActive(false);
+        HealthChanged += OnHealthChanged;
+
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(maxHealth);
+        }
+
+        OnHealthChanged(currentHealth, maxHealth);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        healthBar.SetHealth(currentHealth);
+        HealthChanged -= OnHealthChanged;
+    }
 
-        if(currentHealth <= 30)
+    private void OnHealthChanged(int current, int max)
+    {
+        if (healthBar != null)
         {
-            lowHealthShow.gameObject.SetActive(true);
+            healthBar.SetHealth(current);
         }
-        else if(currentHealth >30)
+
+        if (lowHealthShow != null)
         {
-            lowHealthShow.gameObject.SetActive(false);
+            lowHealthShow.gameObject.SetActive(current <= 30);
         }
     }
 
     public override void Die()
     {
         base.Die();
-
-        Debug.Log("You dead, now showing dead canvas");
+        Debug.Log("玩家死亡");
     }
 }

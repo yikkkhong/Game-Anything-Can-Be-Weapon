@@ -1,72 +1,69 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>
+/// 敌人追击和近战。
+/// 冻结状态由 EnemyStatus 提供，这里只负责在冻结时停止行动。
+/// </summary>
 public class EnemyController : MonoBehaviour
 {
     public float lookRadius = 100f;
-
     public Transform target;
-    
 
-    NavMeshAgent agent;
-    EnemyCombat combat;
-    // Start is called before the first frame update
-    void Start()
+    private NavMeshAgent agent;
+    private EnemyCombat combat;
+    private EnemyStatus status;
+
+    private void Start()
     {
-        //target = 
         agent = GetComponent<NavMeshAgent>();
         combat = GetComponent<EnemyCombat>();
+        status = GetComponent<EnemyStatus>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if (target == null)
+        {
+            return;
+        }
+
+        if (status != null && status.IsFrozen)
+        {
+            return;
+        }
+
         float distance = Vector3.Distance(target.position, transform.position);
 
         if (distance <= lookRadius)
         {
-            //Vector3 targetPosition = transform.position;
-
-            // if(target != null && Vector3.Distance(transform.position, target.position) < lookRadius)
-            //{
-            //  Vector3 directionToPlayer = transform.position - target.position;
-
-            // targetPosition = transform.position + directionToPlayer.normalized * lookRadius;
-            //}
-
-            agent.SetDestination(target.position);
-
-            if (distance <= agent.stoppingDistance)
+            if (agent != null)
             {
-                //attack the target
+                agent.SetDestination(target.position);
+            }
+
+            if (distance <= (agent != null ? agent.stoppingDistance : 2f))
+            {
                 CharacterStats targetStats = target.GetComponent<CharacterStats>();
-                if (targetStats != null)
+                if (targetStats != null && combat != null)
                 {
-                    //combat.StartCoroutine(combat.AttackPlayer(targetStats));
                     combat.AttackPlayer(targetStats);
                 }
 
-
-                //face the target
                 FaceTarget();
-            }
-        }
-
-        else
-        {
-            if (agent != null)
-            {
-                Debug.Log("No player scanned");
             }
         }
     }
 
     public void FaceTarget()
     {
+        if (target == null)
+        {
+            return;
+        }
+
         Vector3 direction = (target.position - transform.position).normalized;
-        Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
+        Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.z));
         transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 5f);
     }
 }

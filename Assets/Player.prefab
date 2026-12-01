@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1467667215897133546}
-  - component: {fileID: 4930309460386771638}
   m_Layer: 0
   m_Name: Damage Dealer
   m_TagString: Untagged
@@ -32,26 +31,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2971293186406023771}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!114 &4930309460386771638
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 372022500198939979}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 594c577dc097f8447aef78b5306ae60e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canDealDamage: 0
-  isClickedMouse0: 0
-  weaponLength: 2
-  weaponDamage: 0
-  isClickedMouse0_: 0
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!1 &1795943366784293370
 GameObject:
   m_ObjectHideFlags: 0
@@ -64,7 +43,6 @@ GameObject:
   - component: {fileID: 7684908031073397188}
   - component: {fileID: 4805861412130958298}
   - component: {fileID: 4401555175648823923}
-  - component: {fileID: 6008596597013622536}
   - component: {fileID: 3829486780883239477}
   m_Layer: 0
   m_Name: Player
@@ -106,7 +84,6 @@ CharacterController:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -119,7 +96,7 @@ CharacterController:
   m_Center: {x: 0, y: 2, z: 0}
 --- !u!95 &4805861412130958298
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -133,6 +110,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -160,46 +138,6 @@ MonoBehaviour:
   jumpKey: 32
   controller: {fileID: 0}
   velocity: {x: 0, y: 0, z: 0}
-  target: {fileID: 3347560045527615055}
-  offset: {x: 0, y: 0, z: 0}
-  playerCamera: {fileID: 0}
---- !u!114 &6008596597013622536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795943366784293370}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40eff6d0ec5c0bb4e8dd5e746a6df895, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseDamage: 10
-  attackSpeed: 1
-  attackCoolDown: 0
-  attackDelay: 0.6
-  animator: {fileID: 4805861412130958298}
-  isNowAttacking: 0
-  itemsParent: {fileID: 0}
-  player: {fileID: 3347560045527615055}
-  iceCube: {fileID: 0}
-  snowEffect: {fileID: 0}
-  normSkillCD: 10
-  ultiCD: 30
-  textNorm: {fileID: 0}
-  textUlti: {fileID: 0}
-  skillsCD:
-  - 10
-  - 1.2
-  skillOnCD: 
-  ultisCD:
-  - 30
-  - 10
-  ultiOnCD: 
-  currentSkillCD: []
-  currentUltiCD2: []
-  currentWeaponNumber: 0
 --- !u!114 &3829486780883239477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,7 +151,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
-  mana: 500
   healthBar: {fileID: 0}
   lowHealthShow: {fileID: 0}
 --- !u!1 &2101034436085789176
@@ -502,7 +439,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6339403273978134759}
-  - component: {fileID: 2451800750986547491}
   m_Layer: 0
   m_Name: Damage Dealer
   m_TagString: Untagged
@@ -525,26 +461,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2748207685148631583}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2451800750986547491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8966369136738402995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 594c577dc097f8447aef78b5306ae60e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canDealDamage: 0
-  isClickedMouse0: 0
-  weaponLength: 8
-  weaponDamage: 0
-  isClickedMouse0_: 0
-  layerMask:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!1001 &46932272593480771
 PrefabInstance:
   m_ObjectHideFlags: 0

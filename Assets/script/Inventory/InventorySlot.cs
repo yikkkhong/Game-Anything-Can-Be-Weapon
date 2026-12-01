@@ -1,12 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>
+/// 单个背包格子，只负责显示和选中颜色。
+/// </summary>
 public class InventorySlot : MonoBehaviour
 {
     public Image icon;
@@ -15,33 +12,26 @@ public class InventorySlot : MonoBehaviour
     public Color selectedColor = Color.green;
     public Color defaultColor = Color.white;
 
-    //public GameObject itemPrefab;
-
     public void AddItem(Item newItem)
     {
         item = newItem;
 
-        icon.sprite = item.icon;
-        icon.enabled = true;
-
-        //itemPrefab = item.itemPrefab2;
-
-        //slider.SetActive(true);
+        if (icon != null)
+        {
+            icon.sprite = item != null ? item.icon : null;
+            icon.enabled = icon.sprite != null;
+        }
     }
 
     public void ClearSlot()
     {
         item = null;
-        icon.sprite = null;
-        icon.enabled = false;
 
-        //slider.SetActive(false);
-    }
-
-    public void OnRemoveButton()
-    {
-        Inventory.instance.Remove(item);
-
+        if (icon != null)
+        {
+            icon.sprite = null;
+            icon.enabled = false;
+        }
     }
 
     public void UseItem()
@@ -50,22 +40,6 @@ public class InventorySlot : MonoBehaviour
         {
             item.Use();
         }
-
-        else
-        {
-            return;
-        }
-    }
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     public void SetSelected(bool isSelected)

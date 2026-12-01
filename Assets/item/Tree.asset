@@ -12,7 +12,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2c67b24f6b251419a1a757584718e6, type: 3}
   m_Name: Tree
   m_EditorClassIdentifier: 
-  name: Tree
+  displayName: Tree
   icon: {fileID: 21300000, guid: 6084aad1ca8c38547ad6e4b6d26040db, type: 3}
   isDefaultItem: 0
-  damageModifier: 30
+  isWeapon: 1
+  damage: 40
+  attackCooldown: 1.2
+  attackRadius: 4
+  attackAnimationBool: isAttacking
+  attackAnimationTime: 0.6
+  skill1:
+    displayName: "\u6811\u6839\u7F20\u7ED5"
+    icon: {fileID: 0}
+    effect: 4
+    cooldown: 15
+    value: 10
+    radius: 8
+    duration: 3
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: 
+    animationBool: 
+  skill2:
+    displayName: "\u5DE8\u6728\u7838\u5730"
+    icon: {fileID: 0}
+    effect: 3
+    cooldown: 10
+    value: 50
+    radius: 6
+    duration: 0
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: 
+    animationBool: 

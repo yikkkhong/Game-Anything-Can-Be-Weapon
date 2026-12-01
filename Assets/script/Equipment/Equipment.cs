@@ -1,31 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Equipment", menuName = "Inventory/Equipment")]
+[CreateAssetMenu(fileName = "New Equipment", menuName = "Anything Can Be Weapon/Equipment", order = 1)]
 public class Equipment : Item
 {
-    #region Singleton
-    public static Equipment instance;
-
-    void Awake()
-    {
-        instance = this;
-    }
-
-    #endregion
-
-    public Equipment()
-    {
-        durabilityInitialized = false;
-    }
-
     public EquipmentSlot equipSlot;
 
     [Header("Modifiers")]
     public int armorModifier;
-    //public int damageModifier;
     public int speedModifier;
     public int damageTreeModifier;
     public int damageRockModifier;
@@ -43,25 +24,9 @@ public class Equipment : Item
     public bool isDeducting = false;
     public bool durabilityInitialized;
 
-    public override void Use()
+    public Equipment()
     {
-        base.Use();
-
-        //equip the item
-        //EquipmentManager.instance.Equip(this);
-
-        //remove the item
-        //RemoveFromInventory();
-    }
-
-    void Start()
-    {
-
-    }
-
-    void Update()
-    {
-
+        durabilityInitialized = false;
     }
 }
 

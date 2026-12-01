@@ -1,7 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// 玩家移动与基础动画。
+/// 相机旋转交给 Main Camera 上的 CameraScript，攻击交给 PlayerWeaponController。
+/// </summary>
 public class Player : MonoBehaviour
 {
     public float walkSpeed = 2f;
@@ -14,40 +16,45 @@ public class Player : MonoBehaviour
     public KeyCode jumpKey = KeyCode.Space;
 
     public CharacterController controller;
+    public Vector3 velocity;
+
     private Transform cameraTransform;
+    private Animator animator;
     private float turnSmoothVelocity;
     private float speedSmoothVelocity;
     private float currentSpeed;
-    public Vector3 velocity;
     private bool isGrounded;
+    private bool isJumping;
 
-    // Animation
-    private Animator animator;
-    private bool isJumping = false;
-    private bool isAttacking = false;
-
-    public Transform target;
-    public Vector3 offset;
-
-    public Camera playerCamera;
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        controller = GetComponent<CharacterController>();
-        cameraTransform = Camera.main.transform;
-        
+        if (controller == null)
+        {
+            controller = GetComponent<CharacterController>();
+        }
+
         animator = GetComponent<Animator>();
+
+        Camera mainCamera = Camera.main;
+        if (mainCamera == null)
+        {
+            mainCamera = GetComponentInChildren<Camera>();
+        }
+
+        if (mainCamera != null)
+        {
+            cameraTransform = mainCamera.transform;
+        }
+
         Cursor.lockState = CursorLockMode.Locked;
-        playerCamera = GetComponentInChildren<Camera>();
-        //cameraTransform = playerCamera.transform;
+        Cursor.visible = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         isGrounded = controller.isGrounded;
 
-        if(isGrounded && velocity.y < 0 )
+        if (isGrounded && velocity.y < 0f)
         {
             velocity.y = -2f;
             isJumping = false;
@@ -57,27 +64,25 @@ public class Player : MonoBehaviour
         float vertical = Input.GetAxisRaw("Vertical");
         Vector3 direction = new Vector3(horizontal, 0f, vertical).normalized;
 
-        //movement
-        if(direction.magnitude >= 0.1f )
+        if (direction.magnitude >= 0.1f)
         {
-            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
+            float cameraYaw = cameraTransform != null ? cameraTransform.eulerAngles.y : 0f;
+            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + cameraYaw;
             float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
-            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-
+            Vector3 moveDirection = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             float targetSpeed = Input.GetKey(sprintKey) ? runSpeed : walkSpeed;
-            currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref speedSmoothVelocity, speedSmoothTime);
 
-            controller.Move(moveDir * currentSpeed * Time.deltaTime);
+            currentSpeed = Mathf.SmoothDamp(currentSpeed, targetSpeed, ref speedSmoothVelocity, speedSmoothTime);
+            controller.Move(moveDirection * currentSpeed * Time.deltaTime);
         }
         else
         {
             currentSpeed = 0f;
         }
 
-        //jump
-        if(Input.GetKeyDown(jumpKey) && isGrounded)
+        if (Input.GetKeyDown(jumpKey) && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpFore * -2f * gravity);
             isJumping = true;
@@ -86,36 +91,17 @@ public class Player : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
 
-        if(Input.GetMouseButtonDown(0))
-        {
-            isAttacking = true;
-            //Debug.Log("Attacking enemy animation");
-
-            StartCoroutine(ChangeAttackAnimation());
-        }
-
-
         UpdateAnimator();
     }
 
-    private void LateUpdate()
+    private void UpdateAnimator()
     {
-        Vector3 offset = new Vector3(0, 3, 0); //Vector3 offset = new Vector3(0, 10, -10);
-        playerCamera.transform.position = target.position + offset;
-        playerCamera.transform.LookAt(target);
-    }
+        if (animator == null)
+        {
+            return;
+        }
 
-    public void UpdateAnimator()
-    {
         animator.SetFloat("Speed", currentSpeed);
         animator.SetBool("IsJumping", isJumping);
-        animator.SetBool("isAttacking", isAttacking);
-    }
-
-    IEnumerator ChangeAttackAnimation()
-    {
-        yield return new WaitForSeconds(1);
-
-        isAttacking = false;
     }
 }

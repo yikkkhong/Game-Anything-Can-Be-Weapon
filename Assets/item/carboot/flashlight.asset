@@ -12,7 +12,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be2c67b24f6b251419a1a757584718e6, type: 3}
   m_Name: flashlight
   m_EditorClassIdentifier: 
-  name: flashlight
+  displayName: flashlight
   icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   isDefaultItem: 0
-  damageModifier: 0
+  isWeapon: 1
+  damage: 5
+  attackCooldown: 0.6
+  attackRadius: 2.5
+  attackAnimationBool: isAttacking
+  attackAnimationTime: 0.5
+  skill1:
+    displayName: New Skill
+    icon: {fileID: 0}
+    effect: 0
+    cooldown: 5
+    value: 10
+    radius: 3
+    duration: 0
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: 
+    animationBool: 
+  skill2:
+    displayName: New Skill
+    icon: {fileID: 0}
+    effect: 0
+    cooldown: 5
+    value: 10
+    radius: 3
+    duration: 0
+    tickInterval: 0.5
+    distance: 7
+    prefab: {fileID: 0}
+    animationTrigger: 
+    animationBool: 

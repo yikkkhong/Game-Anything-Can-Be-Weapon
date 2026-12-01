@@ -1,46 +1,58 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System;
 using UnityEngine;
 
+/// <summary>
+/// 所有会受伤的单位的血量基类。
+/// UI 只需要监听 HealthChanged，不要每帧轮询。
+/// </summary>
 public class CharacterStats : MonoBehaviour
 {
     public int maxHealth = 100;
-    public int currentHealth {  get; private set; }
+    public int currentHealth { get; private set; }
 
-    public int mana = 500;
-    public int currentMana { get; private set; }
-    //public Stat damage;
-    //public Stat armor;
+    public event Action<int, int> HealthChanged;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         currentHealth = maxHealth;
-        currentMana = mana;
     }
 
     public void TakeDamage(int damage)
     {
-        //damage -= armor.GetValue();
-        //damage = Mathf.Clamp(damage, 0,int.MaxValue);
+        if (damage <= 0 || currentHealth <= 0)
+        {
+            return;
+        }
 
-        StartCoroutine(DoDamage(damage));
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        NotifyHealthChanged();
 
-        currentHealth -= damage;
-
-        if(currentHealth <= 0)
+        if (currentHealth <= 0)
         {
             Die();
         }
     }
 
-    public IEnumerator DoDamage(int damage1)
+    public void Heal(int amount)
     {
-        yield return new WaitForSeconds(1); 
+        if (amount <= 0 || currentHealth <= 0)
+        {
+            return;
+        }
 
-        damage1 = Mathf.Clamp(damage1, 0, int.MaxValue);
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        NotifyHealthChanged();
     }
 
-    public virtual void Die() 
+    protected void NotifyHealthChanged()
+    {
+        if (HealthChanged != null)
+        {
+            HealthChanged.Invoke(currentHealth, maxHealth);
+        }
+    }
+
+    public virtual void Die()
     {
         Debug.Log(transform.name + " dead");
     }

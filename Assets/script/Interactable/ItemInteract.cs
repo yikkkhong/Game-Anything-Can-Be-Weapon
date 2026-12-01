@@ -1,32 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class ItemInteract : Interactabke
+/// <summary>
+/// 用 Item 资产作为“钥匙”的场景交互物，例如 BaseCamp / FinalDoor。
+/// </summary>
+public class ItemInteract : Interactable
 {
     public Item item;
 
     public override void Interact()
     {
-        base.Interact();
-
-        InteractWithItem();
-    }
-
-    void InteractWithItem()
-    {
-        Debug.Log("Interacting with "+item.name);
-
-        if(item != null)
+        if (item == null || InteractingItem.instance == null)
         {
-            if(item.name == "BaseCamp")
-            {
-                InteractingItem.instance.BaseCamp();
-            }
-            else if(item.name == "FinalDoor")
-            {
-                InteractingItem.instance.FinalDoor();
-            }
+            return;
+        }
+
+        if (item.displayName == "BaseCamp")
+        {
+            InteractingItem.instance.BaseCamp();
+        }
+        else if (item.displayName == "FinalDoor")
+        {
+            InteractingItem.instance.FinalDoor();
         }
     }
 }
